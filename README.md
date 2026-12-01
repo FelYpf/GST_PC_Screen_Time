@@ -60,7 +60,7 @@ WebView2 的浏览器缓存默认在 `%LOCALAPPDATA%\com.gst.timer`；如果该�
 
 > 安装包和 EXE 未做代码签名，Windows SmartScreen 可能提示“未知发布者”。首次运行前可以对照 `release/SHA256SUMS.txt` 核对文件哈希。
 
-## 本机验证记录（2026-12-02）
+## 本机验证记录
 
 - `cargo check`、`cargo build --debug`、`cargo build --release`、`cargo test`（4/4 通过）。
 - 原生 `GST.exe` 实际启动：创建 `gst.db` 并迁移到 schema v2，发现 4–5 个应用，累计 focus / window / active 秒数，写入 `daily_totals`、`app_daily`、`hourly_totals`。

@@ -19,9 +19,8 @@ GST（Global Software Timer）是一个 Windows 桌面计时器：常驻后台�
 | 大字号窗口 | **已修复**：`textSize=large` 时原生窗口最小尺寸动态改为 1280×800 |
 | 24 小时表盘 | **有真实数据源**：schema v2 新增 `hourly_totals`，按本地小时累计 recorded / active |
 
-### 这次修掉了 README 原来列出的限制
 
-| 原限制 | 现在的状态 |
+| 现在的状态 |
 | --- | --- |
 | 1. 没有 EXE，原生后端未编译 | 已用 Rust 1.100.1（`x86_64-pc-windows-gnu`）+ winlibs MinGW 编译；生成 `.exe`、NSIS、MSI，并在本机启动验证 |
 | 2. 前端预览用示例数据，桥接未完成 | 原生启动时先取 `gst_snapshot()`，之后监听 `gst:tick`；今日数据用 `live.todayApps` 覆盖持久化行；示例数据只在浏览器预览里保留 |
@@ -31,12 +30,9 @@ GST（Global Software Timer）是一个 Windows 桌面计时器：常驻后台�
 | 6. 托盘 / UWP 归因的 Windows 限制 | 属于系统限制，保留“尽力而为 + 文档说明”；后台判定与诊断探测已实测可用 |
 | 7. 大字号没有原生窗口下限 | `apply_text_scale()` 在启动与设置变更时调整最小尺寸，1280×800 / 1200×760 随 `textSize` 切换 |
 
-### 原生运行实拍（真实数据，不是示例）
+### 原生运行实拍
 <img width="1440" height="900" alt="overview-dark" src="https://github.com/user-attachments/assets/f1a2fed2-ad8d-43bd-bcdb-dcb5bd5ff90c" />
 
-<img width="1454" height="882" alt="native-running" src="https://github.com/user-attachments/assets/d266fc59-f47e-4402-b37f-eb102315a920" />
-
-上图来自本机 `release/GST.exe` 的实际窗口：0.01 小时、04:31–04:33 的记录跨度、1 个窗口 / 3 个后台程序、原生图标与真实数据库读数。
 
 ## 快速预览（浏览器）
 
@@ -198,7 +194,8 @@ GNU 链接器会打印一条 `.rsrc merge failure: multiple non-default manifest
 11. **小时数据从 schema v2 开始**：旧版本记录只有每日总数，没有小时桶，24 小时表盘对旧日期为空；新数据会正常累积。
 12. **图标提取是尽力而为**：受保护 exe 或无彩色图标时 `gst_get_icons` 返回 `null`，界面保留颜色块 / 首字母回退；多显示器只提取系统大图标尺寸。
 13. **EXE / 安装包未签名**：SmartScreen 可能提示未知发布者；`release/SHA256SUMS.txt` 可用于核对。正式分发需要代码签名证书。
-
+14. **增加键盘输入数量检测**
+15. **增加番茄钟倒计时功能**
 ## 隐私
 
 所有记录都在本机 SQLite。没有账号、没有遥测，也不读取窗口标题、文档名和网页标题。只有点「检查更新…」并同意后，才会发起一次网络请求（需要先配置更新地址）。海报和 CSV 在本机绘制 / 生成，只写到你选择的位置。

@@ -70,6 +70,8 @@ WebView2 的浏览器缓存默认在 `%LOCALAPPDATA%\com.gst.timer`；如果该�
 - Windows 强调色桥接返回 DWM 色值（实测 `#4191a1`）；`textSize=large` 应用 125% 缩放并把原生最小窗口调到 1280×800。
 - 浏览器预览（Edge headless，`file://`）无 JS 错误，24 个示例应用正常渲染。
 - 安装包：NSIS 8.13 MiB，MSI 9.20 MiB。
+- 软件
+<img width="1440" height="900" alt="file" src="https://github.com/user-attachments/assets/4539caf8-bec1-4cef-9f7b-5cc8c028d9a7" />
 
 ## 已实现的界面能力
 

@@ -159,7 +159,6 @@ node ..\.tools\tauri-cli\node_modules\@tauri-apps\cli\tauri.js build
 - `src-tauri/target/release/bundle/nsis/*.exe`
 - `src-tauri/target/release/bundle/msi/*.msi`
 
-GNU 链接器会打印一条 `.rsrc merge failure: multiple non-default manifests` 警告：rustc 的默认 manifest 与 Tauri 的 Common Controls v6 manifest 都使用 resource id 1。生成的 PE 仍带 manifest，应用可正常运行；正式签名发布建议在有 MSVC Build Tools + Windows SDK 的机器上重建，可消除该警告。`docs/backend.md` 记录了完整的工具链与验证细节。
 
 ## 技术说明
 
@@ -170,7 +169,7 @@ GNU 链接器会打印一条 `.rsrc merge failure: multiple non-default manifest
 - SQLite schema v2：`apps`、`daily_totals`、`app_daily`、`hourly_totals`、`settings`、`meta`；每 15 秒或跨日 / 退出时事务性落盘。
 - 浏览器预览不做网络请求；Rust 后端也只在显式调用 `gst_check_update` 时联网。
 
-## 已知限制（剩余，全部为真实限制）
+## 已知限制
 
 1. **托盘图标无法可靠映射到进程**：Windows 11 的托盘由 XAML island 渲染，GST 用“有进程、无任务栏窗口”判定后台运行；托盘探测只做诊断，不声称知道图标属于谁。
 2. **UWP 焦点归因是尽力而为**：Windows 10 风格的 `ApplicationFrameHost.exe` 宿主会尝试解析子窗口 pid，异常宿主仍可能归因到宿主或丢失焦点时间。

@@ -20,15 +20,6 @@ GST（Global Software Timer）是一个 Windows 桌面计时器：常驻后台�
 | 24 小时表盘 | **有真实数据源**：schema v2 新增 `hourly_totals`，按本地小时累计 recorded / active |
 
 
-| 现在 | 状态 |
-| --- | --- |
-| 1. 没有 EXE，原生后端未编译 | 已用 Rust 1.100.1（`x86_64-pc-windows-gnu`）+ winlibs MinGW 编译；生成 `.exe`、NSIS、MSI，并在本机启动验证 |
-| 2. 前端预览用示例数据，桥接未完成 | 原生启动时先取 `gst_snapshot()`，之后监听 `gst:tick`；今日数据用 `live.todayApps` 覆盖持久化行；示例数据只在浏览器预览里保留 |
-| 3. 没有打包字体 | `assets/fonts/` 内置 InterVariable 与 101 个 Noto Sans SC unicode-range 分片，`fonts.css` 本地引用，CSP 不需要放宽 |
-| 4. 跟随 Windows 主题色回退为蓝 | 新增 `gst_system_accent` 命令，前端把返回色写入 `--accent` / `--accent-2` / `--accent-ink` |
-| 5. 更新检查是演示流程 | 原生端真的调用 `gst_check_update`：未配置地址会明确报错，配置后发起一次 HTTP 请求；仍不自动下载 / 不签名 |
-| 6. 托盘 / UWP 归因的 Windows 限制 | 属于系统限制，保留“尽力而为 + 文档说明”；后台判定与诊断探测已实测可用 |
-| 7. 大字号没有原生窗口下限 | `apply_text_scale()` 在启动与设置变更时调整最小尺寸，1280×800 / 1200×760 随 `textSize` 切换 |
 
 ### 原生运行实拍
 <img width="1440" height="900" alt="overview-dark" src="https://github.com/user-attachments/assets/f1a2fed2-ad8d-43bd-bcdb-dcb5bd5ff90c" />

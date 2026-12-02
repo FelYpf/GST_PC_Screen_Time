@@ -32,6 +32,7 @@ GST（Global Software Timer）是一个 Windows 桌面计时器：常驻后台�
 | 7. 大字号没有原生窗口下限 | `apply_text_scale()` 在启动与设置变更时调整最小尺寸，1280×800 / 1200×760 随 `textSize` 切换 |
 
 ### 原生运行实拍（真实数据，不是示例）
+<img width="1440" height="900" alt="overview-dark" src="https://github.com/user-attachments/assets/f1a2fed2-ad8d-43bd-bcdb-dcb5bd5ff90c" />
 
 <img width="1454" height="882" alt="native-running" src="https://github.com/user-attachments/assets/d266fc59-f47e-4402-b37f-eb102315a920" />
 

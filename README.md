@@ -4,6 +4,8 @@
 
 GST（Global Software Timer）是一个 Windows 桌面计时器：常驻后台，每 5 秒采样，自动识别正在运行的软件；不需要手动开始，不需要账号，默认只在检查更新时联网。这个工作区包含完整的高保真前端、可运行的浏览器预览，以及 **已经编译、已经启动验证过** 的 Tauri v2 + Rust 原生应用。
 
+![概览](docs/screenshots/overview.png)
+
 ## 交付状态（2026-12-02 更新）
 
 | 部分 | 状态 |
@@ -18,6 +20,7 @@ GST（Global Software Timer）是一个 Windows 桌面计时器：常驻后台�
 | 大字号窗口 | **已修复**：`textSize=large` 时原生窗口最小尺寸动态改为 1280×800 |
 | 24 小时表盘 | **有真实数据源**：schema v2 新增 `hourly_totals`，按本地小时累计 recorded / active |
 
+### 这次修掉了 README 原来列出的限制
 
 | 原限制 | 现在的状态 |
 | --- | --- |
@@ -29,7 +32,11 @@ GST（Global Software Timer）是一个 Windows 桌面计时器：常驻后台�
 | 6. 托盘 / UWP 归因的 Windows 限制 | 属于系统限制，保留“尽力而为 + 文档说明”；后台判定与诊断探测已实测可用 |
 | 7. 大字号没有原生窗口下限 | `apply_text_scale()` 在启动与设置变更时调整最小尺寸，1280×800 / 1200×760 随 `textSize` 切换 |
 
+### 原生运行实拍（真实数据，不是示例）
 
+![原生运行](docs/screenshots/native-running.png)
+
+上图来自本机 `release/GST.exe` 的实际窗口：0.01 小时、04:31–04:33 的记录跨度、1 个窗口 / 3 个后台程序、原生图标与真实数据库读数。
 
 ## 快速预览（浏览器）
 
@@ -60,7 +67,7 @@ WebView2 的浏览器缓存默认在 `%LOCALAPPDATA%\com.gst.timer`；如果该�
 
 > 安装包和 EXE 未做代码签名，Windows SmartScreen 可能提示“未知发布者”。首次运行前可以对照 `release/SHA256SUMS.txt` 核对文件哈希。
 
-## 本机验证记录
+## 本机验证记录（2026-12-02）
 
 - `cargo check`、`cargo build --debug`、`cargo build --release`、`cargo test`（4/4 通过）。
 - 原生 `GST.exe` 实际启动：创建 `gst.db` 并迁移到 schema v2，发现 4–5 个应用，累计 focus / window / active 秒数，写入 `daily_totals`、`app_daily`、`hourly_totals`。
@@ -70,8 +77,28 @@ WebView2 的浏览器缓存默认在 `%LOCALAPPDATA%\com.gst.timer`；如果该�
 - Windows 强调色桥接返回 DWM 色值（实测 `#4191a1`）；`textSize=large` 应用 125% 缩放并把原生最小窗口调到 1280×800。
 - 浏览器预览（Edge headless，`file://`）无 JS 错误，24 个示例应用正常渲染。
 - 安装包：NSIS 8.13 MiB，MSI 9.20 MiB。
-- 软件
-<img width="1440" height="900" alt="file" src="https://github.com/user-attachments/assets/4539caf8-bec1-4cef-9f7b-5cc8c028d9a7" />
+
+## 界面一览
+
+| 软件 | 后台 |
+| --- | --- |
+| ![软件](docs/screenshots/apps.png) | ![后台](docs/screenshots/background.png) |
+
+| 统计 | 成就 |
+| --- | --- |
+| ![统计](docs/screenshots/stats.png) | ![成就](docs/screenshots/achievements.png) |
+
+| 设置 | 外观 |
+| --- | --- |
+| ![设置](docs/screenshots/settings.png) | ![外观](docs/screenshots/settings-appearance.png) |
+
+| 日历 | 关闭询问 |
+| --- | --- |
+| ![日历](docs/screenshots/calendar.png) | ![关闭询问](docs/screenshots/dialog-close.png) |
+
+| 日报海报 | 成就海报 |
+| --- | --- |
+| ![日报海报](docs/screenshots/dialog-daily-poster.png) | ![成就海报](docs/screenshots/dialog-achievement.png) |
 
 ## 已实现的界面能力
 

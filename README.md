@@ -64,35 +64,35 @@ WebView2 的浏览器缓存默认在 `%LOCALAPPDATA%\com.gst.timer`；如果该�
 > 安装包和 EXE 未做代码签名，Windows SmartScreen 可能提示“未知发布者”。首次运行前可以对照 `release/SHA256SUMS.txt` 核对文件哈希。
 
 ## 界面一览
-| 软件 | 后台 |
-| --- | --- |
+
+**软件**
 <img width="1440" height="900" alt="apps" src="https://github.com/user-attachments/assets/58d8421b-112d-4591-947f-3d283b4c0118" />
 
-| 后台 |
+**后台**
 <img width="1440" height="900" alt="background" src="https://github.com/user-attachments/assets/cc35d261-e4c1-428f-8df5-b87412d9f56b" />
 
-| 统计 |
+**统计**
 <img width="1440" height="900" alt="stats" src="https://github.com/user-attachments/assets/719156a1-f9cb-4a88-805c-bd70481634b2" />
 
-| 成就 |
+**成就**
 <img width="1440" height="900" alt="achievements" src="https://github.com/user-attachments/assets/590d4c17-b4f4-421c-914b-d33fe3c8e9fd" />
 
-| 设置 |
+**设置**
 <img width="1440" height="900" alt="settings" src="https://github.com/user-attachments/assets/a5d3d788-d0c7-4356-90ad-12c3a6af5296" />
 
-| 外观 |
+**外观**
 <img width="1440" height="900" alt="settings-appearance" src="https://github.com/user-attachments/assets/f4d4b289-fc8d-4ae7-9e7c-b55d9a30bfc3" />
 
-| 日历 |
+**日历**
 <img width="1440" height="900" alt="calendar" src="https://github.com/user-attachments/assets/8f177230-3b3a-4fcf-aefd-09aa7fe6a88e" />
 
-| 关闭询问 |
+**关闭询问**
 <img width="1440" height="900" alt="dialog-close" src="https://github.com/user-attachments/assets/262230ca-87f6-4639-8911-ba7416e125e8" />
 
-| 日报海报 |
+**日报海报**
 <img width="1440" height="900" alt="dialog-daily-poster" src="https://github.com/user-attachments/assets/a4325178-d7c3-4354-9add-16646b4118a5" />
 
-| 成就海报 |
+**成就海报**
 <img width="1440" height="900" alt="dialog-achievement" src="https://github.com/user-attachments/assets/fd808998-7d41-4bc5-bdb8-7200083caf65" />
 
 ## 已实现的界面能力

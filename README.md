@@ -20,7 +20,7 @@ GST（Global Software Timer）是一个 Windows 桌面计时器：常驻后台�
 | 24 小时表盘 | **有真实数据源**：schema v2 新增 `hourly_totals`，按本地小时累计 recorded / active |
 
 
-| 现在的状态 |
+| 现在 | 状态 |
 | --- | --- |
 | 1. 没有 EXE，原生后端未编译 | 已用 Rust 1.100.1（`x86_64-pc-windows-gnu`）+ winlibs MinGW 编译；生成 `.exe`、NSIS、MSI，并在本机启动验证 |
 | 2. 前端预览用示例数据，桥接未完成 | 原生启动时先取 `gst_snapshot()`，之后监听 `gst:tick`；今日数据用 `live.todayApps` 覆盖持久化行；示例数据只在浏览器预览里保留 |

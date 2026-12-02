@@ -64,8 +64,8 @@ WebView2 的浏览器缓存默认在 `%LOCALAPPDATA%\com.gst.timer`；如果该�
 > 安装包和 EXE 未做代码签名，Windows SmartScreen 可能提示“未知发布者”。首次运行前可以对照 `release/SHA256SUMS.txt` 核对文件哈希。
 
 ## 界面一览
-
-| 软件 |
+| 软件 | 后台 |
+| --- | --- |
 <img width="1440" height="900" alt="apps" src="https://github.com/user-attachments/assets/58d8421b-112d-4591-947f-3d283b4c0118" />
 
 | 后台 |
